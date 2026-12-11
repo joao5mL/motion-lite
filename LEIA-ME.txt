@@ -1,0 +1,7 @@
+Motion Lite - editor de animação por keyframes (PWA)
+
+Como usar:
+1. Hospede a pasta em qualquer servidor HTTPS (GitHub Pages, Netlify, Vercel) e abra no celular.
+2. Android (Chrome): menu > "Instalar app". iPhone (Safari): Compartilhar > "Adicionar à Tela de Início".
+3. Para gerar APK/AAB: envie a URL em pwabuilder.com, ou use Capacitor com esta pasta como webDir.
+Testar localmente: python3 -m http.server 8000
