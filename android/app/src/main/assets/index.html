@@ -11,7 +11,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/styles.css">
+
 </head>
 <body>
 <div id="app">
@@ -27,19 +28,9 @@
 <div class="hs">Seus projetos</div><div id="pg"></div><button id="nw" data-ic="plus"></button></div>
 <div id="bd"></div><div id="ns"></div>
 <div id="sh"></div>
-<input id="fi" type="file" accept="image/*" hidden>
+<input id="fi" type="file" accept="image/*,video/*" hidden>
 <div id="md"><video id="vd" controls playsinline></video><div class="r"><button class="p" id="sr">Compartilhar</button><button id="cl">Fechar</button></div><span id="mm" class="mu"></span></div>
-<script src="js/01-estado.js"></script>
-<script src="js/02-icones.js"></script>
-<script src="js/03-camadas.js"></script>
-<script src="js/04-palco.js"></script>
-<script src="js/05-historico.js"></script>
-<script src="js/06-timeline.js"></script>
-<script src="js/07-reproducao.js"></script>
-<script src="js/08-paineis.js"></script>
-<script src="js/09-exportar.js"></script>
-<script src="js/10-projetos.js"></script>
-<script src="js/11-operacoes.js"></script>
-<script src="js/12-inicio.js"></script>
+<script type="module" src="js/app.js"></script>
+
 </body>
 </html>

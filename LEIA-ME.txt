@@ -1,7 +1,36 @@
-Motion Lite - editor de animação por keyframes (PWA)
+# Motion Lite — editor de vídeo por keyframes (PWA)
 
-Como usar:
-1. Hospede a pasta em qualquer servidor HTTPS (GitHub Pages, Netlify, Vercel) e abra no celular.
-2. Android (Chrome): menu > "Instalar app". iPhone (Safari): Compartilhar > "Adicionar à Tela de Início".
-3. Para gerar APK/AAB: envie a URL em pwabuilder.com, ou use Capacitor com esta pasta como webDir.
-Testar localmente: python3 -m http.server 8000
+Motion Lite é um editor web/PWA estático para compor imagens, formas, textos e vídeos em um canvas, animar propriedades com keyframes, reproduzir a timeline e exportar o resultado em vídeo.
+
+## Estrutura
+
+- `index.html`: estrutura da interface e controles.
+- `css/styles.css`: estilos da aplicação.
+- `js/app.js`: estado do editor, canvas, timeline, keyframes, reprodução e exportação.
+- `js/modules/media.js`: importação, restauração e sincronização de imagens e vídeos.
+- `js/modules/storage.js`: persistência segura dos projetos no `localStorage`.
+- `sw.js`: cache offline da PWA.
+- `manifest.json` e `icon.svg`: instalação e identidade da aplicação.
+
+## Como usar
+
+1. Hospede a pasta em um servidor HTTP/HTTPS (por exemplo, GitHub Pages, Netlify ou Vercel) e abra `index.html` pelo endereço publicado. O uso por servidor é necessário para módulos JavaScript e para o service worker.
+2. Crie um projeto escolhendo Paisagem, Vertical ou Quadrado.
+3. Abra **Inserir** e escolha **Imagem** ou **Vídeo**. Ao importar um vídeo, sua duração e dimensões são lidas automaticamente e a camada é criada na timeline.
+4. Arraste a camada na timeline para alterar sua posição, use as alças laterais para ajustar início e fim e use o playhead para buscar um instante. O botão de reprodução sincroniza os vídeos com o tempo do projeto.
+5. Use **Movimentação e transformação**, **Opacidade**, **Cor e preenchimento** e keyframes para editar a composição.
+6. Toque em **Exportar** para renderizar o canvas com `MediaRecorder`. O vídeo exportado é exibido no modal para reprodução e compartilhamento.
+
+## Observações
+
+- Projetos são salvos localmente no navegador. Vídeos importados são armazenados como Data URL no `localStorage`; vídeos muito grandes podem ultrapassar a quota do navegador.
+- O editor exporta a composição visual do canvas. A reprodução de mídia importada é sincronizada durante a renderização; o áudio original não é misturado ao `canvas.captureStream` nesta versão.
+- Para instalar no Android (Chrome), use menu > **Instalar app**. No iPhone (Safari), use Compartilhar > **Adicionar à Tela de Início**.
+
+## Testar localmente
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois abra `http://localhost:8000/` no navegador.

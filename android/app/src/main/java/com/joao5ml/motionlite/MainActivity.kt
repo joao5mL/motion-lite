@@ -12,7 +12,10 @@ import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
@@ -44,7 +47,19 @@ class MainActivity : ComponentActivity() {
         webView.settings.allowFileAccess = true
         webView.addJavascriptInterface(DownloadBridge(), "AndroidDownloads")
 
+        // Os módulos JavaScript (type="module") não carregam de file://,
+        // então os arquivos do app são servidos por um endereço interno seguro.
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView,
+                request: WebResourceRequest
+            ): WebResourceResponse? {
+                return assetLoader.shouldInterceptRequest(request.url)
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 view.evaluateJavascript(SAVE_HOOK, null)
             }
@@ -61,7 +76,7 @@ class MainActivity : ComponentActivity() {
                 return true
             }
         }
-        webView.loadUrl("file:///android_asset/index.html")
+        webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
     }
 
     override fun onBackPressed() {
